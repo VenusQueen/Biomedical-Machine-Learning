@@ -25,6 +25,18 @@ The dataset contains 569 observations, 30 numerical features and 212 malignant c
 
 Scaling is fitted inside the logistic regression pipeline for each training fold. The held-out split is not used for hyperparameter selection. No external validation is claimed.
 
+## Verified benchmark results
+
+GitHub Actions run [47255055139](https://github.com/VenusQueen/Biomedical-Machine-Learning/actions/runs/47255055139) completed successfully, including all three tests and artifact generation.
+
+| Model | Training CV ROC AUC (mean ± SD) | Held-out ROC AUC | Held-out average precision | Held-out balanced accuracy |
+|---|---:|---:|---:|---:|
+| Dummy baseline | 0.5000 ± 0.0000 | 0.5000 | 0.3706 | 0.5000 |
+| Logistic regression | 0.9914 ± 0.0101 | 0.9962 | 0.9943 | 0.9567 |
+| Random forest | 0.9871 ± 0.0117 | 0.9955 | 0.9930 | 0.9434 |
+
+Logistic regression performed slightly better on this split; the small difference does not establish superiority across datasets. Results are transcribed from the successful benchmark job logs. The run artifacts include plots and full metrics. The logs reported a SciPy optimizer-options warning for logistic regression (unknown option iprint); execution nevertheless completed. This warning should be addressed when freezing the environment.
+
 ## Reproduce
 
 Use Python 3.12.
@@ -35,7 +47,7 @@ python src/benchmark.py --out results
 python -m unittest discover -s tests -v
 ```
 
-The benchmark generates a metrics CSV, run metadata, ROC plot, confusion matrices, PCA visualization and logistic coefficients. Generated files are local by default; no performance numbers are claimed until a run is verified.
+The benchmark generates a metrics CSV, run metadata, ROC plot, confusion matrices, PCA visualization and logistic coefficients. Generated files are local by default; the verified benchmark is reported above, with downloadable run artifacts.
 
 ## Repository structure
 
