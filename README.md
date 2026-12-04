@@ -154,3 +154,7 @@ PCA uses a deterministic full SVD in this experiment. Stability does not imply b
 Two intermediate commits failed because the embedding tests were added before the CI dependency installation was switched to requirements-embedding.txt (missing UMAP). The subsequent corrected workflow and later full benchmark runs succeeded. No manual rerun of the obsolete commits is required. These supplementary experiments are newly developed portfolio work.
 
 [Academic website](https://venusqueen.github.io/) · [Single-cell RNA-seq project](https://github.com/VenusQueen/scRNAseq-PBMC3k-Analysis)
+
+## Recovered original coursework
+
+See [historical notebook evidence and methodological audit](docs/recovered_coursework.md) and [saved metrics](reports/historical_coursework_metrics.csv). The [portable clustering adaptation](src/course_clustering.py) accepts the textbook Ch12Ex13.csv matrix (`python src/course_clustering.py Ch12Ex13.csv`). It fixes the incompatible Ward linkage and explicitly sets K-means initialization; its output has not yet been verified on the original file. These are separate from the validated supplementary benchmarks above.
