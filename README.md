@@ -76,4 +76,40 @@ The real-data command requires network access to OpenML; the synthetic smoke tes
 
 Reference: Golub et al. (1999), Molecular classification of cancer: class discovery and class prediction by gene expression monitoring, Science 286, 531–537.
 
+## Verified embedding results
+
+[GitHub Actions run 47256840500](https://github.com/VenusQueen/Biomedical-Machine-Learning/actions/runs/47256840500) successfully completed the synthetic tests and the separate real-data experiment. The following values are from the real-data execution logs, not the synthetic fixture.
+
+| Method | Trustworthiness | Neighbor overlap | Silhouette | ARI | NMI |
+|---|---:|---:|---:|---:|---:|
+| PCA | 0.773394 | 0.330556 | 0.407054 | 0.211155 | 0.154670 |
+| t-SNE | 0.842187 | 0.533333 | 0.444187 | 0.099557 | 0.089210 |
+| UMAP | 0.778168 | 0.413889 | 0.446596 | 0.137594 | 0.094393 |
+| PHATE | 0.723177 | 0.302778 | 0.570308 | 0.065165 | 0.060774 |
+
+t-SNE preserved local neighborhoods best under this preprocessing and parameterization. PHATE had the highest internal silhouette, while PCA had the highest external ARI; all ARI scores were low. Geometric separation is not equivalent to biological class recovery. These are single-seed exploratory results.
+
+## Project 3: Regression and regularization
+
+An educational regression benchmark using scikit-learn's public diabetes dataset (442 observations, 10 baseline variables, quantitative disease progression outcome). The code compares a dummy mean predictor, ordinary least squares, ridge and lasso. Scaling and regularization selection occur within training-only five-fold cross-validation; final evaluation uses a held-out 25% split with seed 42.
+
+```bash
+python -m pip install -r requirements.txt
+python src/regression.py
+python -m unittest discover -s tests -p test_regression.py -v
+```
+
+### Verified regression results
+
+[GitHub Actions run 47257076300](https://github.com/VenusQueen/Biomedical-Machine-Learning/actions/runs/47257076300) completed successfully.
+
+| Model | CV RMSE | Test RMSE | Test MAE | Test R² |
+|---|---:|---:|---:|---:|
+| Baseline | 78.1424 | 74.8812 | 65.5274 | -0.0140 |
+| Linear | 56.1186 | 53.3696 | 41.5485 | 0.4849 |
+| Ridge | 56.0711 | 53.3182 | 41.5073 | 0.4859 |
+| Lasso | 56.0556 | 53.2820 | 41.4847 | 0.4866 |
+
+Selected alpha: ridge 1, lasso 0.1. The marginal differences do not establish general superiority. This benchmark is educational, not an independently validated clinical prediction tool. All values are transcribed from the successful execution logs.
+
 [Academic website](https://venusqueen.github.io/) · [Single-cell RNA-seq project](https://github.com/VenusQueen/scRNAseq-PBMC3k-Analysis)
