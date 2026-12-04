@@ -1,0 +1,27 @@
+name: Stability and imputation
+on:
+  push:
+    paths:
+      - 'src/stability.py'
+      - 'src/imputation.py'
+      - 'requirements-magic.txt'
+      - '.github/workflows/stability-imputation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiments:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-magic.txt
+      - run: python src/imputation.py
+      - run: python src/stability.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stability-imputation-results
+          path: results/
