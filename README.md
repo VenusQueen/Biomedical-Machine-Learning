@@ -59,6 +59,21 @@ The benchmark generates a metrics CSV, run metadata, ROC plot, confusion matrice
 
 This is a small, single-dataset educational benchmark. A random stratified split does not establish external clinical generalizability. Correlated features complicate coefficient interpretation; associations are not causal. The model must not be used for diagnosis or treatment decisions.
 
-The course-related dimensionality reduction methods PHATE, UMAP, t-SNE and MAGIC are separate planned analyses, not implemented in this initial benchmark.
+## Project 2: Comparative gene-expression embeddings
+
+This exploratory benchmark uses the [Golub leukemia expression dataset (OpenML 1104)](https://www.openml.org/search?id=1104&type=data), with 72 samples and 7,129 expression features. Constant features are removed, remaining features standardized, and up to 30 principal components retained as a common input to PCA, t-SNE, UMAP and PHATE. Labels do not enter embedding optimization. K-means uses two clusters based on the known dataset design; reference labels are used for visualization and external evaluation.
+
+Metrics include trustworthiness and five-neighbor overlap relative to the common PCA input, embedding-space silhouette, adjusted Rand index, normalized mutual information and elapsed embedding time (including first-use initialization). All analyses use seed 42. These are exploratory in-sample comparisons, not held-out predictive performance or evidence of biological trajectories. Stability across seeds and sensitivity to preprocessing remain to be evaluated.
+
+```bash
+python -m pip install -r requirements-embedding.txt
+python src/embeddings.py --out results/embeddings
+python src/embeddings.py --synthetic --out results/synthetic
+python -m unittest discover -s tests -v
+```
+
+The real-data command requires network access to OpenML; the synthetic smoke test is explicitly separate and cannot establish biological findings. Outputs include a four-panel embedding figure, coordinates and cluster assignments, metrics and metadata. MAGIC imputation remains a separate planned study. The newly written analysis extends the coursework concepts and is not an original submitted assignment.
+
+Reference: Golub et al. (1999), Molecular classification of cancer: class discovery and class prediction by gene expression monitoring, Science 286, 531–537.
 
 [Academic website](https://venusqueen.github.io/) · [Single-cell RNA-seq project](https://github.com/VenusQueen/scRNAseq-PBMC3k-Analysis)
