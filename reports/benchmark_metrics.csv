@@ -1,0 +1,4 @@
+model,cv_auc_mean,cv_auc_sd,cv_balanced_accuracy_mean,test_auc,test_average_precision,test_balanced_accuracy
+baseline,0.500000,0.000000,0.500000,0.500000,0.370629,0.500000
+logistic,0.991353,0.010076,0.966149,0.996226,0.994299,0.956709
+random_forest,0.987059,0.011668,0.954138,0.995493,0.993036,0.943396
