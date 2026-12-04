@@ -1,0 +1,2 @@
+-r requirements-embedding.txt
+magic-impute==3.0.0
