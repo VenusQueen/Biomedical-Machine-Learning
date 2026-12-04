@@ -126,6 +126,31 @@ python src/imputation.py
 python src/stability.py
 ```
 
-The dedicated [workflow](.github/workflows/stability-imputation.yml) executes both experiments and archives their metrics. Numerical results are not yet verified. These supplementary experiments are newly developed portfolio work.
+The dedicated [workflow](.github/workflows/stability-imputation.yml) executes both experiments and archives their metrics. Both experiments completed successfully in [GitHub Actions run 47257857170](https://github.com/VenusQueen/Biomedical-Machine-Learning/actions/runs/47257857170).
+
+### Verified imputation results (mean across three simulation seeds)
+
+| Method | Masked RMSE | Unmasked RMSE |
+|---|---:|---:|
+| Zero | 1.6887 | 0.0000 |
+| Gene mean | 0.6577 | 0.6896 |
+| MAGIC | 0.6205 | 0.5103 |
+
+MAGIC reduced masked-entry error relative to both baselines in this synthetic design, but also altered unmasked measurements. This does not establish recovery of real missing biological values.
+
+### Verified embedding stability (mean across three seed pairs)
+
+| Method | Five-neighbor overlap | Cluster ARI |
+|---|---:|---:|
+| PCA | 1.000000 | 1.000000 |
+| PHATE | 0.911111 | 0.962958 |
+| UMAP | 0.507407 | 0.440746 |
+| t-SNE | 0.702778 | 0.762764 |
+
+PCA uses a deterministic full SVD in this experiment. Stability does not imply biological validity. Results are transcribed from successful job logs; the imputation values are arithmetic means across the three reported seeds.
+
+### Continuous integration note
+
+Two intermediate commits failed because the embedding tests were added before the CI dependency installation was switched to requirements-embedding.txt (missing UMAP). The subsequent corrected workflow and later full benchmark runs succeeded. No manual rerun of the obsolete commits is required. These supplementary experiments are newly developed portfolio work.
 
 [Academic website](https://venusqueen.github.io/) · [Single-cell RNA-seq project](https://github.com/VenusQueen/scRNAseq-PBMC3k-Analysis)
