@@ -44,7 +44,7 @@ Use Python 3.12.
 ```bash
 python -m pip install -r requirements.txt
 python src/benchmark.py --out results
-python -m unittest discover -s tests -v
+python -m unittest discover -s tests -p test_benchmark.py -v
 ```
 
 The benchmark generates a metrics CSV, run metadata, ROC plot, confusion matrices, PCA visualization and logistic coefficients. Generated files are local by default; the verified benchmark is reported above, with downloadable run artifacts.
@@ -63,7 +63,7 @@ This is a small, single-dataset educational benchmark. A random stratified split
 
 This exploratory benchmark uses the [Golub leukemia expression dataset (OpenML 1104)](https://www.openml.org/search?id=1104&type=data), with 72 samples and 7,129 expression features. Constant features are removed, remaining features standardized, and up to 30 principal components retained as a common input to PCA, t-SNE, UMAP and PHATE. Labels do not enter embedding optimization. K-means uses two clusters based on the known dataset design; reference labels are used for visualization and external evaluation.
 
-Metrics include trustworthiness and five-neighbor overlap relative to the common PCA input, embedding-space silhouette, adjusted Rand index, normalized mutual information and elapsed embedding time (including first-use initialization). All analyses use seed 42. These are exploratory in-sample comparisons, not held-out predictive performance or evidence of biological trajectories. Stability across seeds and sensitivity to preprocessing remain to be evaluated.
+Metrics include trustworthiness and five-neighbor overlap relative to the common PCA input, embedding-space silhouette, adjusted Rand index, normalized mutual information and elapsed embedding time (including first-use initialization). All analyses use seed 42. These are exploratory in-sample comparisons, not held-out predictive performance or evidence of biological trajectories. A separate multi-seed experiment evaluates embedding stability; sensitivity to preprocessing remains to be evaluated.
 
 ```bash
 python -m pip install -r requirements-embedding.txt
@@ -72,7 +72,7 @@ python src/embeddings.py --synthetic --out results/synthetic
 python -m unittest discover -s tests -v
 ```
 
-The real-data command requires network access to OpenML; the synthetic smoke test is explicitly separate and cannot establish biological findings. Outputs include a four-panel embedding figure, coordinates and cluster assignments, metrics and metadata. MAGIC imputation remains a separate planned study. The newly written analysis extends the coursework concepts and is not an original submitted assignment.
+The real-data command requires network access to OpenML; the synthetic smoke test is explicitly separate and cannot establish biological findings. Outputs include a four-panel embedding figure, coordinates and cluster assignments, metrics and metadata. MAGIC imputation is implemented in a separate controlled simulation study. The newly written analysis extends the coursework concepts and is not an original submitted assignment.
 
 Reference: Golub et al. (1999), Molecular classification of cancer: class discovery and class prediction by gene expression monitoring, Science 286, 531–537.
 
@@ -111,5 +111,21 @@ python -m unittest discover -s tests -p test_regression.py -v
 | Lasso | 56.0556 | 53.2820 | 41.4847 | 0.4866 |
 
 Selected alpha: ridge 1, lasso 0.1. The marginal differences do not establish general superiority. This benchmark is educational, not an independently validated clinical prediction tool. All values are transcribed from the successful execution logs.
+
+## Project 4: Controlled MAGIC imputation experiment
+
+The supplementary implementation in [src/imputation.py](src/imputation.py) simulates 180 cells, 60 genes and three latent populations using Poisson counts with population-specific rates. It independently masks approximately 20% of nonzero entries, transforms counts with log1p and compares MAGIC (knn=5, diffusion time=3, 20 PCs) with zero and gene-mean baselines across seeds 42, 43 and 44. Masked-entry RMSE measures reconstruction; unmasked-entry RMSE measures distortion. The simulated complete matrix is used only for evaluation. This is a synthetic masking experiment, not a realistic model of all single-cell dropout mechanisms or evidence of performance on real tissue.
+
+## Project 5: Multi-seed embedding stability
+
+[src/stability.py](src/stability.py) repeats PCA, t-SNE, UMAP and PHATE at seeds 42, 43 and 44 on the same preprocessed leukemia expression matrix. Pairwise five-neighbor overlap and adjusted Rand index between cluster assignments assess reproducibility without requiring aligned embedding coordinates. K-means seed is fixed to isolate embedding variation as far as possible. The experiment does not assess sampling variability or parameter sensitivity.
+
+```bash
+python -m pip install -r requirements-magic.txt
+python src/imputation.py
+python src/stability.py
+```
+
+The dedicated [workflow](.github/workflows/stability-imputation.yml) executes both experiments and archives their metrics. Numerical results are not yet verified. These supplementary experiments are newly developed portfolio work.
 
 [Academic website](https://venusqueen.github.io/) · [Single-cell RNA-seq project](https://github.com/VenusQueen/scRNAseq-PBMC3k-Analysis)
