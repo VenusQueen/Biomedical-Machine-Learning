@@ -1,0 +1,12 @@
+analysis,metric,value,scope
+MNIST neural network,test_accuracy,0.9128999710083008,historical notebook
+MNIST neural network,train_accuracy,0.984375,historical notebook
+Gaussian classifier,train_accuracy,0.970,synthetic training data
+Gene expression variant A,silhouette,0.6415583181314694,exploratory
+Gene expression variant B,silhouette,0.6485227261534655,exploratory
+Linear SVM C=0.1,cv_f1,0.8052,pre-CV scaling caveat
+Linear SVM C=1,cv_f1,0.8145,pre-CV scaling caveat
+Linear SVM C=10,cv_f1,0.8165,pre-CV scaling caveat
+Linear SVM C=100,cv_f1,0.8361,pre-CV scaling caveat
+RBF SVM,best_cv_f1,0.8868381655717339,tuned CV pre-scaling caveat
+Polynomial SVM,best_cv_f1,0.830566098300652,tuned CV pre-scaling caveat
