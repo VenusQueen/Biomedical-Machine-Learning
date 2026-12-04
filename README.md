@@ -133,7 +133,7 @@ The dedicated [workflow](.github/workflows/stability-imputation.yml) executes bo
 | Method | Masked RMSE | Unmasked RMSE |
 |---|---:|---:|
 | Zero | 1.6887 | 0.0000 |
-| Gene mean | 0.6577 | 0.6896 |
+| Gene mean | 0.6579 | 0.6891 |
 | MAGIC | 0.6205 | 0.5103 |
 
 MAGIC reduced masked-entry error relative to both baselines in this synthetic design, but also altered unmasked measurements. This does not establish recovery of real missing biological values.
