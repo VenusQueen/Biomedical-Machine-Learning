@@ -1,0 +1,4 @@
+-r requirements.txt
+scipy==1.15.3
+umap-learn==0.5.7
+phate==2.0.0
